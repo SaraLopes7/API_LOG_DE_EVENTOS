@@ -1,0 +1,73 @@
+{
+	"info": {
+		"_postman_id": "a71d1db2-ed73-4da9-b567-8b89576def93",
+		"name": "API de Logs Centralizados",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24258737"
+	},
+	"item": [
+		{
+			"name": "Adicionar log de evento",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"system\": \"payment-service\",\r\n  \"level\": \"ERROR\",\r\n  \"message\": \"Falha no pagamento, irmão\",\r\n  \"timestamp\": \"2025-09-16T15:00:00Z\",\r\n  \"metadata\": {\"transaction_id\": \"tx123\", \"user_id\": 99}\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000//logs/adicionarevento",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"",
+						"logs",
+						"adicionarevento"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Checando a API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/logs",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Listando os Eventos",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}
